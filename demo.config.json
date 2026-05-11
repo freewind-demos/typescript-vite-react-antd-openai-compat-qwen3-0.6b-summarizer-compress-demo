@@ -1,0 +1,20 @@
+{
+  "title": "Qwen3 0.6B Summarizer Demo",
+  "subtitle": "前端网页 + OpenAI compat 本地模型服务。适合极轻量一段话压缩。",
+  "apiPort": 39412,
+  "webPort": 46412,
+  "adapter": "openai_compat",
+  "modelId": "ericflo/qwen3-0.6b-summarizer",
+  "summaryStyle": "plain_summary",
+  "requiresUpstream": true,
+  "defaultUpstreamBaseUrl": "http://127.0.0.1:11434/v1",
+  "defaultUpstreamModel": "qwen3-0.6b-summarizer",
+  "systemPrompt": "You are a one-sentence summarizer. Compress the chat log into one precise sentence. English works best.",
+  "userPromptTemplate": "Summarize this chat log in one sentence:\n\n{dialogue}",
+  "sampleDialogue": "用户：我想做一个本地聊天记录压缩工具，最好不依赖 GPU。\n助手：Mac mini 如果是 Apple Silicon，可以优先试小模型做摘要，不必追求完整对话能力。\n用户：我希望输出能保留偏好、约束、待办。\n助手：那就把压缩结果固定成 summary + constraints + todo 的结构。\n用户：先做网页 demo，让我输入对话就能看压缩结果。",
+  "samplePreviousMemory": "",
+  "notes": [
+    "这个 demo 不直接本地载入模型，而是转发到本地 OpenAI compat 服务。",
+    "这个模型更像 one-sentence summarizer，适合看极限压缩率。"
+  ]
+}
